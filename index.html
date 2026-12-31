@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 2027</title>
+  <title>Happy New Year 2027, Pujey!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
       --glass: rgba(255, 255, 255, 0.12);
       --glass-border: rgba(255, 255, 255, 0.24);
       --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.78);
+      --text-muted: rgba(255, 255, 255, 0.8);
     }
 
     * {
@@ -73,15 +73,22 @@
     .scene {
       position: relative;
       z-index: 10;
-      width: min(92vw, 720px);
+      width: min(92vw, 760px);
+      max-height: 92vh;
+      overflow-y: auto;
       text-align: center;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.1rem;
+      gap: 1.05rem;
       padding: 1.25rem;
+      scrollbar-width: none;
       animation: fadeUp 0.65s ease both;
+    }
+
+    .scene::-webkit-scrollbar {
+      display: none;
     }
 
     .scene.active {
@@ -98,11 +105,11 @@
     }
 
     .eyebrow {
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold-soft);
-      opacity: 0.9;
+      font-weight: 600;
     }
 
     .btn {
@@ -136,7 +143,7 @@
 
     /* Scene 1: Loader */
     .heart-pulse {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       color: #fff;
       animation: pulse 1.3s ease-in-out infinite;
     }
@@ -206,26 +213,27 @@
 
     /* Scene 4: Reveal */
     .reveal-title {
-      font-size: clamp(2.5rem, 6.5vw, 4.2rem);
+      font-size: clamp(2.4rem, 6.2vw, 4.1rem);
       color: var(--gold);
       line-height: 1.08;
       text-shadow: 0 6px 26px rgba(247, 213, 96, 0.28);
     }
 
     .reveal-msg {
-      max-width: 460px;
-      font-size: 1.05rem;
-      color: rgba(255,255,255,0.9);
-      line-height: 1.6;
+      max-width: 500px;
+      font-size: 1.02rem;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.65;
     }
 
     /* Scene 5: Polaroid Calendar */
     .moments-title {
       font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
     }
 
     .polaroid {
-      width: min(84vw, 290px);
+      width: min(86vw, 320px);
       background: #fffdf9;
       color: #262638;
       border-radius: 12px;
@@ -261,7 +269,7 @@
     }
 
     .polaroid-year {
-      height: 190px;
+      height: 200px;
       display: grid;
       place-items: center;
       font-size: 3.4rem;
@@ -271,8 +279,9 @@
 
     .polaroid-caption {
       margin-top: 12px;
-      font-size: 0.92rem;
-      color: #464964;
+      font-size: 0.88rem;
+      color: #3e415c;
+      line-height: 1.48;
       font-style: italic;
     }
 
@@ -281,7 +290,7 @@
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(12, 14, 34, 0.85);
+      background: rgba(12, 14, 34, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
@@ -303,10 +312,16 @@
 
     .lightbox-inner img {
       max-width: 100%;
-      max-height: 70vh;
+      max-height: 68vh;
       border-radius: 8px;
       display: block;
       margin: 0 auto 10px;
+    }
+
+    .lightbox-inner p {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #333;
     }
 
     /* Scene 6: Balloons */
@@ -315,12 +330,12 @@
       justify-content: center;
       gap: 1.2rem;
       flex-wrap: wrap;
-      margin: 0.6rem 0;
+      margin: 0.4rem 0;
     }
 
     .balloon {
-      width: 62px;
-      height: 78px;
+      width: 60px;
+      height: 76px;
       border-radius: 50% 50% 48% 48%;
       background: radial-gradient(circle at 30% 30%, #fff6bd, #f7d560 55%, #d9a71c);
       position: relative;
@@ -335,9 +350,9 @@
       content: "";
       position: absolute;
       left: 50%;
-      bottom: -24px;
+      bottom: -22px;
       width: 1.5px;
-      height: 24px;
+      height: 22px;
       background: rgba(255,255,255,0.65);
     }
 
@@ -357,32 +372,43 @@
     }
 
     .wishes-grid {
-      width: min(92vw, 520px);
+      width: min(92vw, 660px);
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.75rem;
-      margin-top: 0.5rem;
+      margin-top: 0.4rem;
     }
 
     .wish-slot {
-      min-height: 68px;
+      min-height: 92px;
       border-radius: 14px;
       border: 1px dashed rgba(255,255,255,0.32);
       background: rgba(255,255,255,0.08);
-      display: grid;
-      place-items: center;
-      padding: 0.75rem;
-      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.85rem 0.9rem;
+      font-size: 0.84rem;
+      line-height: 1.48;
       color: var(--text-muted);
       transition: all 0.3s ease;
+      text-align: left;
     }
 
     .wish-slot.revealed {
       border-style: solid;
-      border-color: rgba(247, 213, 96, 0.55);
+      border-color: rgba(247, 213, 96, 0.58);
       background: rgba(255,255,255,0.16);
       color: #fff;
-      font-weight: 500;
+    }
+
+    .wish-slot .wish-label {
+      color: var(--gold-soft);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
     }
 
     /* Scene 7: Gift + Letter */
@@ -420,15 +446,17 @@
 
     .letter-card {
       display: none;
-      width: min(92vw, 480px);
+      width: min(92vw, 560px);
+      max-height: 60vh;
+      overflow-y: auto;
       background: var(--cream);
       color: #2f3142;
       border-radius: 16px;
-      padding: 1.8rem 1.7rem;
+      padding: 1.7rem 1.6rem;
       text-align: left;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
-      line-height: 1.65;
-      font-size: 0.96rem;
+      line-height: 1.68;
+      font-size: 0.94rem;
       white-space: pre-line;
       animation: fadeUp 0.55s ease both;
     }
@@ -468,28 +496,40 @@
       margin-top: 0.5rem;
     }
 
-    .btn-corner-confetti {
+    .corner-controls {
       position: fixed;
       left: 16px;
       bottom: 16px;
-      z-index: 20;
+      z-index: 25;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-corner {
       width: 44px;
       height: 44px;
       border-radius: 50%;
       border: 1px solid var(--glass-border);
       background: rgba(255,255,255,0.16);
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       cursor: pointer;
       backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .wishes-grid { grid-template-columns: 1fr; }
+      .letter-card { max-height: 56vh; }
     }
   </style>
 </head>
 <body>
+  <!-- Audio Tracks -->
+  <audio id="bgMusic" src="audio/bg-music.mp3" loop preload="auto"></audio>
+  <audio id="wishesMusic" src="audio/wishes-letter.mp3" loop preload="auto"></audio>
+
   <div class="stars"></div>
   <canvas id="fxCanvas"></canvas>
   <div class="skyline" id="skyline"></div>
@@ -526,7 +566,7 @@
 
   <!-- Scene 4: New Year Reveal -->
   <section class="scene" id="scene-reveal">
-    <div class="eyebrow">It is midnight!</div>
+    <div class="eyebrow">IT IS MIDNIGHT!</div>
     <h1 class="serif reveal-title" id="revealTitle"></h1>
     <p class="reveal-msg" id="revealMsg"></p>
     <p class="eyebrow" id="revealSign"></p>
@@ -548,7 +588,7 @@
 
   <!-- Scene 6: Four Wishes Balloons -->
   <section class="scene" id="scene-balloons">
-    <div class="eyebrow">Pop them, one by one</div>
+    <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
     <h2 class="serif moments-title">Four wishes<br />for your 2027</h2>
     <div class="balloons-row" id="balloonsRow"></div>
     <div class="wishes-grid" id="wishesGrid"></div>
@@ -557,7 +597,7 @@
 
   <!-- Scene 7: Gift + Letter -->
   <section class="scene" id="scene-letter">
-    <div class="eyebrow">Tap the gift to open</div>
+    <div class="eyebrow">A LITTLE NOTE, JUST FOR YOU</div>
     <h2 class="serif moments-title">The first letter of 2027</h2>
     <div class="gift-box" id="giftBox" title="Open letter"></div>
     <button class="btn btn-gold" id="openLetterBtn">Open the letter</button>
@@ -567,12 +607,12 @@
 
   <!-- Scene 8: Finale -->
   <section class="scene" id="scene-finale">
-    <div class="eyebrow">Into the sky</div>
+    <div class="eyebrow">INTO THE SKY</div>
     <h1 class="serif reveal-title" id="finaleTitle"></h1>
     <p class="reveal-msg" id="finaleMsg"></p>
     <p class="eyebrow" id="finaleSign"></p>
     <div class="finale-actions">
-      <button class="btn btn-gold" id="fireworkBtn">Tap anywhere for fireworks</button>
+      <button class="btn btn-gold" id="fireworkBtn">Let's celebrate! 🎉</button>
       <button class="btn btn-ghost" id="replayBtn">Watch again</button>
     </div>
   </section>
@@ -585,62 +625,177 @@
     </div>
   </div>
 
-  <button class="btn-corner-confetti" id="cornerConfetti" title="Pop confetti">&#127881;</button>
+  <!-- Corner Controls -->
+  <div class="corner-controls">
+    <button class="btn-corner" id="cornerConfetti" title="Pop confetti">&#127881;</button>
+    <button class="btn-corner" id="musicToggle" title="Toggle music">&#128266;</button>
+  </div>
 
   <script>
     /* ==========================================================
-       EDIT EVERYTHING HERE — TEXTS, WISHES, LETTER & PHOTO PATHS
-       Put your photos inside the /images folder in your repo!
+       SITE CONTENT — ALL DETAILS FILLED IN
        ========================================================== */
     const CONFIG = {
-      recipientName: "[NAME]",
-      senderName: "[YOUR NAME]",
-      introLabel: "For [NAME]",
+      recipientName: "Pujey",
+      introLabel: "FOR PUJEY",
       introSubtitle: "A little countdown to 2027, made just for you.",
-      revealMessage: "[Write your short New Year wish here — placeholder message.]",
+      revealMessage:
+        "A new year, a fresh little beginning, and a whole lot of possibilities waiting ahead. May 2027 be kind to you, Pujey, and bring you countless little reasons to smile. ❤️",
+      revealSignature: "WITH LOVE, MISHRI",
       moments: [
-        { src: "images/moment1.jpg", caption: "[Placeholder caption for moment 1]" },
-        { src: "images/moment2.jpg", caption: "[Placeholder caption for moment 2]" },
-        { src: "images/moment3.jpg", caption: "[Placeholder caption for moment 3]" },
-        { src: "images/moment4.jpg", caption: "[Placeholder caption for moment 4]" }
+        {
+          src: "images/Family.jpg",
+          caption:
+            "One of my favourite things to see is you surrounded by the people who mean the world to you. And your mataji smile deserves a little mention too. May God always keep this beautiful family together, smiling and blessed. ❤️"
+        },
+        {
+          src: "images/Puja.png",
+          caption:
+            "Pujey, that little smile of yours is already enough, but you had to add that expression too, didn't you? Such a pretty little moment. ❤️"
+        },
+        {
+          src: "images/Puja02.jpg",
+          caption:
+            "I hope you never run out of reasons to smile like this. There's something about your little smile that makes an ordinary photograph feel special."
+        },
+        {
+          src: "images/puja03.png",
+          caption:
+            "That smile, those glasses, and that little sunshine of yours! I hope you carry this happiness wherever life takes you. Dakshikali mata le ashirwad banai rakhun🥰"
+        },
+        {
+          src: "images/Puja04.png",
+          caption:
+            "May you always have places to explore, beautiful views to admire, and a thousand new things waiting for you beyond the horizon. Keep wandering, Pujey. 🌿"
+        },
+        {
+          src: "images/Puja05.png",
+          caption:
+            "And finally, the actual specimen! 😭 One cannot possibly expect all that innocence and beauty to go without a little dose of absolute bhondu behaviour. Pujey, what exactly is happening in these photographs? Please explain yourself. 😤😂"
+        }
       ],
       wishes: [
-        "[Wish 1 placeholder]",
-        "[Wish 2 placeholder]",
-        "[Wish 3 placeholder]",
-        "[Wish 4 placeholder]"
+        {
+          label: "Wish 1 — For your NEB boards",
+          text:
+            "May you have wonderful exams, remember everything you've worked so hard to learn, and achieve really good results in your NEB boards. May all your efforts finally bring you the results you've been hoping for. You've got this, Pujey!"
+        },
+        {
+          label: "Wish 2 — For your nursing journey",
+          text:
+            "May you get into the nursing college you've been wishing for, and may a scholarship make that dream even more beautiful. I genuinely hope the next chapter of your academic journey begins just the way you've imagined it."
+        },
+        {
+          label: "Wish 3 — For all your adventures",
+          text:
+            "May this be the year you finally get to explore new places, travel, discover beautiful things, and collect memories worth keeping. And may that travel bucket list finally start becoming a reality! 😂"
+        },
+        {
+          label: "Wish 4 — For the person you are",
+          text:
+            "May you have peaceful days, a happy heart, good health, and enough carefree moments to enjoy life. Keep that little playful side alive, our chatpati bhondu titli bachi! 😤🦋"
+        }
       ],
       letterText:
-`Happy New Year [NAME],
+`Happy New Year, Pujeyyy! ❤️
 
-[Paragraph 1 placeholder — write what this past year meant to you.]
+As we step into another year, I just want to tell you that I hope 2027 turns out to be a really beautiful year for you. Last year, you did your best, dealt with whatever came your way, and kept moving forward. And I hope you give yourself enough credit for that. Not every effort is immediately rewarded, and not everything goes exactly as planned, but that doesn't make your efforts any less valuable.
 
-[Paragraph 2 placeholder — add a favorite memory or appreciation.]
+This year, I wish you all the very best for everything ahead. Especially your exams and the journey that follows. May you achieve the results you desire, get the college you dream of, and find the opportunities you've been hoping for. I am genuinely very proud of you, Pujey, and I believe in you so much. I know you have it in you to make something beautiful of your life. So keep going, keep believing in yourself, and don't let a few difficult days make you doubt what you're capable of.
 
-[Paragraph 3 placeholder — add your hopes for 2027.]
+And haan, thoda enjoy bhi karte rahiye devi ji! Life is not just about plans, responsibilities and figuring everything out. There are places to explore, things to discover, and plenty of little joys waiting for you. So make the most of them, meri chatpati bhondu titli! 😤🦋
 
-With warmth,
-[YOUR NAME]`,
-      finaleMessage: "[Final closing wish placeholder for 2027.]"
+May God always guide you, protect you, and bless you and your entire family mataji, daddy ji, pyare bhai behen sab hamesa khus rahe aur aap sabko dher sara reason dete raho to be proud on you. And whenever life gets difficult, remember that you don't have to face everything alone. I'll always be there for you, through the good days and the difficult ones. Kabhi bhi khud ko akela mat samajhna 🤓😤.
+
+Here's wishing you a wonderful 2027. May this year be kind to you, Pujey. You deserve so many beautiful things.
+
+With lots of love,
+Yours Irritating Bestie 😝`,
+      finaleMessage:
+        "Here's to a year of dreams coming true, new beginnings, well-deserved victories, and countless reasons to smile. May 2027 be your year, Pujey! ❤️",
+      finaleSignature: "Virat Kohli 🤙🏻"
     };
 
-    /* Scene helper */
+    /* ==========================================================
+       TWO-TRACK AUDIO CONTROLLER
+       ========================================================== */
+    const bgMusic = document.getElementById("bgMusic");
+    const wishesMusic = document.getElementById("wishesMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    let musicMuted = false;
+    let activeTrack = bgMusic;
+
+    function updateMusicButton() {
+      musicToggle.innerHTML = musicMuted ? "&#128263;" : "&#128266;";
+    }
+
+    function playActiveTrack() {
+      if (musicMuted) return;
+      activeTrack.play().catch(() => {
+        /* Autoplay blocked until first user gesture */
+      });
+    }
+
+    function switchTrack(nextAudio) {
+      if (activeTrack === nextAudio) {
+        playActiveTrack();
+        return;
+      }
+      activeTrack.pause();
+      activeTrack = nextAudio;
+      activeTrack.currentTime = 0;
+      playActiveTrack();
+    }
+
+    /* Try to play bgMusic immediately on load */
+    playActiveTrack();
+
+    /* Unlock autoplay on first tap anywhere */
+    const unlockAudio = () => {
+      playActiveTrack();
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+    };
+    window.addEventListener("pointerdown", unlockAudio);
+    window.addEventListener("keydown", unlockAudio);
+
+    musicToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      musicMuted = !musicMuted;
+      if (musicMuted) {
+        bgMusic.pause();
+        wishesMusic.pause();
+      } else {
+        playActiveTrack();
+      }
+      updateMusicButton();
+    });
+
+    /* ==========================================================
+       SCENE MANAGEMENT
+       ========================================================== */
     function showScene(id) {
       document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       document.getElementById("skyline").classList.toggle("show", id === "scene-finale");
+
+      if (id === "scene-balloons" || id === "scene-letter" || id === "scene-finale") {
+        switchTrack(wishesMusic);
+      } else {
+        switchTrack(bgMusic);
+      }
     }
 
-    /* Populate placeholders */
+    /* Populate text */
     document.getElementById("introLabel").textContent = CONFIG.introLabel;
     document.getElementById("introSubtitle").textContent = CONFIG.introSubtitle;
     document.getElementById("revealTitle").textContent = `Happy New Year 2027, ${CONFIG.recipientName}!`;
     document.getElementById("revealMsg").textContent = CONFIG.revealMessage;
-    document.getElementById("revealSign").textContent = `With love, ${CONFIG.senderName}`;
+    document.getElementById("revealSign").textContent = CONFIG.revealSignature;
     document.getElementById("letterCard").textContent = CONFIG.letterText;
     document.getElementById("finaleTitle").textContent = `Cheers to 2027, ${CONFIG.recipientName}!`;
     document.getElementById("finaleMsg").textContent = CONFIG.finaleMessage;
-    document.getElementById("finaleSign").textContent = CONFIG.senderName;
+    document.getElementById("finaleSign").textContent = CONFIG.finaleSignature;
 
     /* Auto-advance loader */
     setTimeout(() => showScene("scene-intro"), 1600);
@@ -704,6 +859,7 @@ With warmth,
     /* Countdown */
     const ringCircumference = 590.6;
     document.getElementById("startCountdownBtn").addEventListener("click", () => {
+      playActiveTrack();
       showScene("scene-countdown");
       let count = 10;
       const numEl = document.getElementById("countdownNum");
@@ -794,7 +950,7 @@ With warmth,
           burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
           b.classList.add("popped");
           slot.classList.add("revealed");
-          slot.textContent = wish;
+          slot.innerHTML = `<span class="wish-label">${wish.label}</span><span>${wish.text}</span>`;
           poppedCount += 1;
           if (poppedCount === CONFIG.wishes.length) {
             document.getElementById("afterWishesBtn").style.display = "inline-block";
@@ -823,7 +979,7 @@ With warmth,
       if (e.target.tagName !== "BUTTON") burst(e.clientX, e.clientY, 55);
     });
     document.getElementById("fireworkBtn").addEventListener("click", () => {
-      burst(window.innerWidth * Math.random(), window.innerHeight * 0.35, 60);
+      burst(window.innerWidth * Math.random(), window.innerHeight * 0.35, 65);
     });
 
     document.getElementById("replayBtn").addEventListener("click", () => {
