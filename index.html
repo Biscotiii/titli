@@ -73,8 +73,8 @@
     .scene {
       position: relative;
       z-index: 10;
-      width: min(92vw, 760px);
-      max-height: 92vh;
+      width: min(94vw, 760px);
+      max-height: 94vh;
       overflow-y: auto;
       text-align: center;
       display: none;
@@ -226,18 +226,18 @@
       line-height: 1.65;
     }
 
-    /* Scene 5: Polaroid Calendar */
+    /* Scene 5: Polaroid Calendar (bigger uncropped frame) */
     .moments-title {
       font-size: clamp(2rem, 5vw, 3rem);
       line-height: 1.1;
     }
 
     .polaroid {
-      width: min(86vw, 320px);
+      width: min(92vw, 430px);
       background: #fffdf9;
       color: #262638;
-      border-radius: 12px;
-      padding: 16px 14px 18px;
+      border-radius: 14px;
+      padding: 18px 16px 20px;
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);
       position: relative;
       transition: transform 0.35s ease, opacity 0.35s ease;
@@ -247,8 +247,8 @@
     .polaroid-rings {
       display: flex;
       justify-content: space-around;
-      margin-top: -24px;
-      margin-bottom: 12px;
+      margin-top: -26px;
+      margin-bottom: 14px;
     }
 
     .polaroid-rings span {
@@ -261,15 +261,16 @@
 
     .polaroid-img {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 6px;
-      background: #e6e8f2;
+      height: auto;
+      max-height: 56vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #f3f1ec;
       display: block;
     }
 
     .polaroid-year {
-      height: 200px;
+      height: 240px;
       display: grid;
       place-items: center;
       font-size: 3.4rem;
@@ -278,10 +279,10 @@
     }
 
     .polaroid-caption {
-      margin-top: 12px;
-      font-size: 0.88rem;
+      margin-top: 14px;
+      font-size: 0.9rem;
       color: #3e415c;
-      line-height: 1.48;
+      line-height: 1.5;
       font-style: italic;
     }
 
@@ -306,13 +307,14 @@
       color: #222;
       padding: 14px;
       border-radius: 12px;
-      max-width: min(92vw, 620px);
+      max-width: min(94vw, 680px);
       text-align: center;
     }
 
     .lightbox-inner img {
       max-width: 100%;
-      max-height: 68vh;
+      max-height: 75vh;
+      object-fit: contain;
       border-radius: 8px;
       display: block;
       margin: 0 auto 10px;
@@ -731,9 +733,7 @@ Yours Irritating Bestie 😝`,
 
     function playActiveTrack() {
       if (musicMuted) return;
-      activeTrack.play().catch(() => {
-        /* Autoplay blocked until first user gesture */
-      });
+      activeTrack.play().catch(() => {});
     }
 
     function switchTrack(nextAudio) {
@@ -747,10 +747,8 @@ Yours Irritating Bestie 😝`,
       playActiveTrack();
     }
 
-    /* Try to play bgMusic immediately on load */
     playActiveTrack();
 
-    /* Unlock autoplay on first tap anywhere */
     const unlockAudio = () => {
       playActiveTrack();
       window.removeEventListener("pointerdown", unlockAudio);
@@ -786,7 +784,6 @@ Yours Irritating Bestie 😝`,
       }
     }
 
-    /* Populate text */
     document.getElementById("introLabel").textContent = CONFIG.introLabel;
     document.getElementById("introSubtitle").textContent = CONFIG.introSubtitle;
     document.getElementById("revealTitle").textContent = `Happy New Year 2027, ${CONFIG.recipientName}!`;
@@ -797,7 +794,6 @@ Yours Irritating Bestie 😝`,
     document.getElementById("finaleMsg").textContent = CONFIG.finaleMessage;
     document.getElementById("finaleSign").textContent = CONFIG.finaleSignature;
 
-    /* Auto-advance loader */
     setTimeout(() => showScene("scene-intro"), 1600);
 
     /* Confetti / Fireworks Canvas */
@@ -851,12 +847,10 @@ Yours Irritating Bestie 😝`,
       burst(60, window.innerHeight - 60, 50);
     });
 
-    /* Navigation buttons */
     document.querySelectorAll("[data-next]").forEach(btn => {
       btn.addEventListener("click", () => showScene(btn.dataset.next));
     });
 
-    /* Countdown */
     const ringCircumference = 590.6;
     document.getElementById("startCountdownBtn").addEventListener("click", () => {
       playActiveTrack();
@@ -881,7 +875,6 @@ Yours Irritating Bestie 😝`,
       }, 900);
     });
 
-    /* Polaroid Moments */
     let momentIndex = 0;
     const polaroidImg = document.getElementById("polaroidImg");
     const polaroidYear = document.getElementById("polaroidYear");
@@ -914,7 +907,6 @@ Yours Irritating Bestie 😝`,
       }
     });
 
-    /* Lightbox preview on Polaroid click */
     const lightbox = document.getElementById("lightbox");
     document.getElementById("polaroidCard").addEventListener("click", () => {
       if (momentIndex < CONFIG.moments.length) {
@@ -925,7 +917,6 @@ Yours Irritating Bestie 😝`,
     });
     lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 
-    /* Balloons & Wishes */
     const balloonsRow = document.getElementById("balloonsRow");
     const wishesGrid = document.getElementById("wishesGrid");
     let poppedCount = 0;
@@ -963,7 +954,6 @@ Yours Irritating Bestie 😝`,
     }
     initBalloons();
 
-    /* Gift & Letter */
     function openLetter() {
       document.getElementById("giftBox").style.display = "none";
       document.getElementById("openLetterBtn").style.display = "none";
@@ -974,7 +964,6 @@ Yours Irritating Bestie 😝`,
     document.getElementById("giftBox").addEventListener("click", openLetter);
     document.getElementById("openLetterBtn").addEventListener("click", openLetter);
 
-    /* Finale fireworks & replay */
     document.getElementById("scene-finale").addEventListener("click", (e) => {
       if (e.target.tagName !== "BUTTON") burst(e.clientX, e.clientY, 55);
     });
